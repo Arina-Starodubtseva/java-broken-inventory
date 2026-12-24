@@ -113,6 +113,50 @@ All inventory tests passed.
 
 ## 5. Использование ИИ
 
-ChatGPT помог проанализировать исходные ошибки, подготовить исправления и дополнительные тесты,
+ChatGPT помог проанализировать исходные ошибки, подготовить исправления и дополнительные тесты, оформить отчёт и выполнить первую сборку. Затем я сама повторно собрала проект и запустила демонстрацию и тесты на своём компьютере. Фактические команды и результаты моего запуска приведены в разделе 6.
+
+## 6. Мой самостоятельный запуск
+
+Дата: 24.12.2026. ОС: Windows. JDK: OpenJDK Temurin 21.0.12.1 (`java -version` и `javac -version` показали 21.0.12.1).
+
+Команды:
+
+```sh
+javac --release 17 -encoding UTF-8 -Xlint:all -Werror -d out -sourcepath src src/inventory/InventoryDemo.java tests/inventory/InventoryTests.java
+java -cp out inventory.InventoryDemo
+java -cp out inventory.InventoryTests
+```
+
+Сборка с `--release 17`, `-Xlint:all` и `-Werror` прошла без ошибок и предупреждений (вывода нет).
+
+Демонстрация:
+
+```text
+[sword, healing]
+[Attack: Sword, Drink: Potion]
+[Attack: Sword, Empty: Potion]
+```
+
+Тесты:
+
+```text
+PASS empty inventory
+PASS duplicate code
+PASS search by text
+PASS missing code
+PASS use order and potion quantity
+PASS null add and remove
+PASS same names and case sensitivity
+PASS remove and reinsert
+PASS snapshot immutability
+PASS snapshot independence
+PASS clear
+PASS item validation
+PASS quantity and base item
+PASS multiple potion uses
+All inventory tests passed.
+```
+
+Вывод: я сама собрала и запустила проект. Второе использование зелья теперь даёт `Empty: Potion`, все 14 тестов проходят, сборка идёт без предупреждений.
 оформить отчёт и выполнить сборку. Фактические результаты выше получены при локальном запуске
 помощником. Самостоятельный запуск студенткой этой работы ещё не подтверждён.
